@@ -19,43 +19,4 @@
     <ProjectReference Include="..\App.Core\App.Core.csproj" />
   </ItemGroup>
 
-  <!--
-		Workaround for .NET Android SDK bug in DirectoryAssemblyResolver.
-
-		Root cause: The SDK's LinkAssembliesNoShrink task builds assembly resolver search directories
-		from @(_AllResolvedAssemblies) in item order. When a non-Android project (e.g. Pohoda.Core
-		targeting net10.0) appears before an Android library project in @(ResolvedAssemblies), its
-		output directory (bin\Debug\net10.0\) may contain CopyLocal'd copies of Android-specific
-		dependencies at the WRONG TFM (smaller, missing Java-interop types like HostnameVerifier).
-		The resolver finds these wrong copies first, caches them permanently by name, and all
-		subsequent lookups return the wrong assembly. FindJavaObjectsStep then reports "Found 0
-		Java types" for affected libraries, producing empty .jlo.xml files and no JCW generation.
-		At runtime this causes "No java peer type found for XYZ" exceptions.
-
-		Fix: Reorder _AllResolvedAssemblies so assemblies from Android-TFM output directories
-		(paths containing "-android") come before non-Android ones. This ensures the resolver
-		picks up the correct net*-android assemblies first.
-
-		Affects: Stormware.BarcodeCameraReader, Stormware.Common, Stormware.Mobile.Common,
-						 Stormware.Mobile.StwAccount.Integration, Stormware.Print, Stormware.Terminals
-
-		TODO: Remove this workaround when the SDK bug is fixed upstream.
-		See: https://github.com/dotnet/android/issues/XXXXX (file bug report)
-	-->
-  <Target Name="_FixAndroidAssemblyResolutionOrder"
-					AfterTargets="_LinkAssembliesNoShrinkInputs"
-					BeforeTargets="_LinkAssembliesNoShrink;_AfterILLinkAdditionalSteps">
-    <ItemGroup>
-      <_AndroidTfmResolvedAssemblies Include="@(_AllResolvedAssemblies)"
-					Condition="$([System.String]::new('%(Identity)').Contains('-android'))" />
-      <_NonAndroidTfmResolvedAssemblies Include="@(_AllResolvedAssemblies)"
-					Condition="!$([System.String]::new('%(Identity)').Contains('-android'))" />
-      <_AllResolvedAssemblies Remove="@(_AllResolvedAssemblies)" />
-      <_AllResolvedAssemblies Include="@(_AndroidTfmResolvedAssemblies)" />
-      <_AllResolvedAssemblies Include="@(_NonAndroidTfmResolvedAssemblies)" />
-      <_AndroidTfmResolvedAssemblies Remove="@(_AndroidTfmResolvedAssemblies)" />
-      <_NonAndroidTfmResolvedAssemblies Remove="@(_NonAndroidTfmResolvedAssemblies)" />
-    </ItemGroup>
-  </Target>
-
 </Project>
