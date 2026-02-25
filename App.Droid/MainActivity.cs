@@ -15,10 +15,8 @@ namespace App.Droid
             // Set our view from the "main" layout resource
             SetContentView(ResourceConstant.Layout.activity_main);
 
-            this.usbAttachedReceiver ??= new UsbAttachedReceiver();
-
-            // this is how we register for the reproduction not needed
-            //ContextCompat.RegisterReceiver(this, this.usbAttachedReceiver, new IntentFilter(UsbManager.ActionUsbDeviceAttached), ContextCompat.ReceiverNotExported);
+            // just use some type that derives from java type
+            this.usbAttachedReceiver ??= new UsbAttachedReceiver(() => { });
         }
     }
 }

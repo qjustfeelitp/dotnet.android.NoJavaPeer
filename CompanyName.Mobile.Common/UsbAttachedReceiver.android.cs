@@ -6,12 +6,12 @@ namespace CompanyName.Mobile.Common;
 //[BroadcastReceiver(Enabled = false, Exported = false)]
 public sealed class UsbAttachedReceiver : BroadcastReceiver
 {
-    //private Action onUsbAttached;
+    private Action onUsbAttached;
 
-    //public UsbAttachedReceiver(Action onUsbAttached)
-    //{
-    //    this.onUsbAttached = onUsbAttached;
-    //}
+    public UsbAttachedReceiver(Action onUsbAttached)
+    {
+        this.onUsbAttached = onUsbAttached;
+    }
 
     public override void OnReceive(Context? context, Intent? intent)
     {
