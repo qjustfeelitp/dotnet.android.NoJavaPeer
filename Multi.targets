@@ -1,0 +1,35 @@
+<Project>
+  
+  <!--dotnet & target platforms-->
+  <PropertyGroup>
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>$(DotnetVersionToUse);$(DotnetVersionToUse)-android;</TargetFrameworks>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <AndroidGenerateResourceDesigner>false</AndroidGenerateResourceDesigner>
+  </PropertyGroup>
+
+  <!-- Android -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android'">
+    <Compile Remove="**/*.android.cs" />
+    <None Include="**/*.android.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android'">
+    <Compile Remove="**/Android/**/*.cs" />
+    <None Include="**/Android/**/*.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+  </ItemGroup>
+
+  <!--dotnet-->
+  <ItemGroup Condition="'$(TargetFramework)'!='$(DotnetVersionToUse)'">
+    <Compile Remove="**/*.net.cs" />
+    <None Include="**/*.net.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+  </ItemGroup>
+   <ItemGroup Condition="'$(TargetFramework)'!='$(DotnetVersionToUse)'">
+    <Compile Remove="**/*.net.cs" />
+    <None Include="**/*.net.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+  </ItemGroup>
+
+
+</Project>

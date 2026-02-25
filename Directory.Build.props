@@ -1,0 +1,19 @@
+<Project>
+
+  <!--project and language-->
+  <PropertyGroup>
+    <DotnetVersionToUse>net10.0</DotnetVersionToUse>
+    <TargetFramework>$(DotnetVersionToUse)</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ReportAnalyzer>true</ReportAnalyzer>
+    <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>SYSLIB1037,CS1591</WarningsNotAsErrors>
+    <DebugType>portable</DebugType>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+</Project>

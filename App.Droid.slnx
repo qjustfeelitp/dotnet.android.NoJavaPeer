@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Multi.targets" />
+  </Folder>
+  <Project Path="App.Core/App.Core.csproj" />
+  <Project Path="App.Droid/App.Droid.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="CompanyName.Mobile.Common/CompanyName.Mobile.Common.csproj" />
+</Solution>

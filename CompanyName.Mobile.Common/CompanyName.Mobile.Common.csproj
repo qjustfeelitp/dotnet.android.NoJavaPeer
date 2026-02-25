@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--import other heads-->
+  <Import Project="..\Multi.targets" />
+
+</Project>
