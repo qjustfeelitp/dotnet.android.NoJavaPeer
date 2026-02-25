@@ -19,4 +19,20 @@
     <ProjectReference Include="..\App.Core\App.Core.csproj" />
   </ItemGroup>
 
+  <Target Name="_FixAndroidAssemblyResolutionOrder"
+          AfterTargets="_LinkAssembliesNoShrinkInputs"
+          BeforeTargets="_LinkAssembliesNoShrink;_AfterILLinkAdditionalSteps">
+    <ItemGroup>
+      <_AndroidTfmResolvedAssemblies Include="@(_AllResolvedAssemblies)"
+                                     Condition="$([System.String]::new('%(Identity)').Contains('-android'))" />
+      <_NonAndroidTfmResolvedAssemblies Include="@(_AllResolvedAssemblies)"
+                                        Condition="!$([System.String]::new('%(Identity)').Contains('-android'))" />
+      <_AllResolvedAssemblies Remove="@(_AllResolvedAssemblies)" />
+      <_AllResolvedAssemblies Include="@(_AndroidTfmResolvedAssemblies)" />
+      <_AllResolvedAssemblies Include="@(_NonAndroidTfmResolvedAssemblies)" />
+      <_AndroidTfmResolvedAssemblies Remove="@(_AndroidTfmResolvedAssemblies)" />
+      <_NonAndroidTfmResolvedAssemblies Remove="@(_NonAndroidTfmResolvedAssemblies)" />
+    </ItemGroup>
+  </Target>
+
 </Project>
