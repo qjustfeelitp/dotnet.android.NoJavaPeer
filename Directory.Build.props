@@ -2,7 +2,7 @@
 
   <!--project and language-->
   <PropertyGroup>
-    <DotnetVersionToUse>net10.0</DotnetVersionToUse>
+    <DotnetVersionToUse>net9.0</DotnetVersionToUse>
     <TargetFramework>$(DotnetVersionToUse)</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
