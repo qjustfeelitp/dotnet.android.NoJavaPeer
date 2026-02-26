@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\Abcdefg.Music\Abcdefg.Music.csproj" />
     <ProjectReference Include="..\CompanyName.Mobile.Common\CompanyName.Mobile.Common.csproj" />
   </ItemGroup>
 

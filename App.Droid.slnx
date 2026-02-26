@@ -3,6 +3,7 @@
     <File Path="Directory.Build.props" />
     <File Path="Multi.targets" />
   </Folder>
+  <Project Path="Abcdefg.Music/Abcdefg.Music.csproj" Id="7b1390b7-3d3f-44bc-90a4-52dab798d1f7" />
   <Project Path="App.Core/App.Core.csproj" />
   <Project Path="App.Droid/App.Droid.csproj">
     <Deploy />

@@ -1,4 +1,5 @@
 using _Microsoft.Android.Resource.Designer;
+using Abcdefg.Music;
 using CompanyName.Mobile.Common;
 
 namespace App.Droid
@@ -7,6 +8,7 @@ namespace App.Droid
     public class MainActivity : Activity
     {
         private UsbAttachedReceiver? usbAttachedReceiver;
+        private AnotherBroadcastReceiver? anotherBroadcastReceiver;
 
         protected override void OnCreate(Bundle? savedInstanceState)
         {
@@ -16,6 +18,7 @@ namespace App.Droid
             SetContentView(ResourceConstant.Layout.activity_main);
 
             // just use some type that derives from java type
+            this.anotherBroadcastReceiver ??= new AnotherBroadcastReceiver(() => { });
             this.usbAttachedReceiver ??= new UsbAttachedReceiver(() => { });
         }
     }
